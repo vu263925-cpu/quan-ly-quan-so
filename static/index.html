@@ -1,0 +1,46 @@
+<!doctype html>
+<html lang="vi">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Quản lý quân số và huấn luyện</title><link rel="stylesheet" href="/style.css">
+</head>
+<body>
+<div id="login" class="login-wrap">
+  <form id="loginForm" class="panel login">
+    <h1>QUẢN LÝ ĐƠN VỊ</h1><p>Quản lý quân số và huấn luyện</p>
+    <label>Tên đăng nhập<input id="username" autocomplete="username" required value="admin"></label>
+    <label>Mật khẩu<input id="password" type="password" autocomplete="current-password" required></label>
+    <button>Đăng nhập</button><div id="loginError" class="error"></div>
+  </form>
+</div>
+<div id="app" hidden>
+<header><div><strong>QUẢN LÝ ĐƠN VỊ</strong><small>Quân số · Huấn luyện · Báo cáo</small></div><div><span id="who"></span> <button class="secondary" id="logout">Đăng xuất</button></div></header>
+<nav>
+<button data-page="dashboard" class="active">Tổng quan</button><button data-page="soldiers">Quân nhân</button><button data-page="attendance">Điểm danh</button><button data-page="training">Huấn luyện</button><button data-page="scores">Kết quả</button><button data-page="reports">Báo cáo</button>
+</nav>
+<main>
+<section id="dashboard" class="page">
+<h2>Tổng quan</h2><div class="stats"><article><small>Tổng quân nhân</small><b id="total">0</b></article><article><small>Đang công tác</small><b id="active">0</b></article><article><small>Lượt điểm danh hôm nay</small><b id="today">0</b></article><article><small>Nội dung huấn luyện</small><b id="trainingCount">0</b></article></div>
+<p class="hint">Số liệu cập nhật từ dữ liệu đã nhập trên hệ thống.</p>
+</section>
+<section id="soldiers" class="page" hidden><div class="heading"><h2>Danh sách quân nhân</h2><button id="addSoldier">+ Thêm quân nhân</button></div><div class="toolbar"><input id="soldierSearch" placeholder="Tìm theo mã hoặc họ tên"><button id="searchSoldier" class="secondary">Tìm kiếm</button><button id="exportSoldiers" class="secondary">Xuất CSV</button></div><div class="table-wrap"><table><thead><tr><th>Mã</th><th>Họ và tên</th><th>Đơn vị</th><th>Chức vụ</th><th>Cấp bậc</th><th>Trạng thái</th><th></th></tr></thead><tbody id="soldierRows"></tbody></table></div></section>
+<section id="attendance" class="page" hidden><h2>Điểm danh quân số</h2><div class="toolbar"><label>Ngày<input type="date" id="attDate"></label><button id="loadAttendance" class="secondary">Tải danh sách</button></div><div class="table-wrap"><table><thead><tr><th>Mã</th><th>Họ và tên</th><th>Đơn vị</th><th>Tình trạng</th><th>Ghi chú</th><th></th></tr></thead><tbody id="attendanceRows"></tbody></table></div></section>
+<section id="training" class="page" hidden><div class="heading"><h2>Kế hoạch / nội dung huấn luyện</h2><button id="addTraining">+ Thêm nội dung</button></div><div id="trainingList" class="cards"></div></section>
+<section id="scores" class="page" hidden><div class="heading"><h2>Kết quả huấn luyện</h2><button id="addScore">+ Nhập kết quả</button></div><div class="toolbar"><button id="exportScores" class="secondary">Xuất kết quả CSV</button></div><div class="table-wrap"><table><thead><tr><th>Mã</th><th>Họ và tên</th><th>Nội dung</th><th>Điểm</th><th>Xếp loại</th><th>Ghi chú</th></tr></thead><tbody id="scoreRows"></tbody></table></div></section>
+<section id="reports" class="page" hidden>
+<h2>Báo cáo tổng hợp</h2>
+<div class="panel">
+<h3>Báo cáo quân số</h3>
+<div class="toolbar"><label>Từ ngày<input type="date" id="reportStart"></label><label>Đến ngày<input type="date" id="reportEnd"></label><button id="runPersonnelReport">Thống kê</button><button class="secondary" id="exportPersonnelReport">Xuất CSV</button></div>
+<div id="personnelReport"></div>
+</div>
+<div class="panel" style="margin-top:16px">
+<h3>Báo cáo huấn luyện</h3><button id="runTrainingReport">Thống kê kết quả</button> <button class="secondary" id="exportTrainingReport">Xuất CSV</button>
+<div id="trainingReport"></div>
+</div>
+</section>
+</main>
+<dialog id="modal"><form id="modalForm" method="dialog"><h3 id="modalTitle"></h3><div id="modalFields"></div><div class="actions"><button type="button" class="secondary" id="cancelModal">Hủy</button><button type="submit">Lưu</button></div></form></dialog>
+<div id="toast" role="status"></div>
+</div><script src="/app.js"></script>
+</body></html>
